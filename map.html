@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Lokasi Penting di Sukabumi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+    
+    <h1>Map Lokasi Penting di Sukabumi</h1>
+    <div id="map" style=" height: 500px ;">ini map</div>
+
+    <script>
+        var map = L.map('map').setView([-6.9128006,106.8759193],14.79);
+        var osm = L.tileLayer ('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map)
+
+        //tambahkan geojson ke map
+        fetch("map(1).geojson")
+        .then(res => res.json())
+        .then(data => L.geoJSON(data, {
+            onEachFeature: function(Feature, layer){
+                layer.bindPopup(Feature.properties.Nama)
+            }
+        }).addTo(map))
+
+    </script>
+
+</body>
+</html>
